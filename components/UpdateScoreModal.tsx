@@ -35,10 +35,12 @@ export default function UpdateScoreModal({
   if (!open) return null;
 
   async function handleSubmit() {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
     setLoading(true);
 
     try {
-      const res = await fetch(`http://localhost:8080/matches/${match.id}`, {
+      const res = await fetch(`${apiUrl}/matches/${match.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ homeScore, awayScore }),

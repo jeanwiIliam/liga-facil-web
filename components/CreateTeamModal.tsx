@@ -22,6 +22,9 @@ export default function CreateTeamModal({
   if (!open) return null;
 
   async function handleSubmit() {
+
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
     if (!name.trim()) return;
 
     setLoading(true);
@@ -40,7 +43,7 @@ export default function CreateTeamModal({
       }
 
       const res = await fetch(
-        `http://localhost:8080/championships/${championshipId}/teams`,
+        `${apiUrl}/championships/${championshipId}/teams`,
         {
           method: "POST",
           body: formData,

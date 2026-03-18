@@ -7,8 +7,10 @@ export default function CreateChampionshipModal({open, onClose}: {open: boolean,
     const [name, setName] = useState("");
     const router = useRouter();
 
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
     async function handleSubmit() {
-        await fetch("http://localhost:8080/championships", {
+        await fetch(`${apiUrl}/championships`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

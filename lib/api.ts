@@ -1,4 +1,4 @@
-export const api = "http://localhost:8080";
+export const api = process.env.NEXT_PUBLIC_API_URL;
 
 export function getImageUrl(path: string) {
   return `${api}/${path}`;

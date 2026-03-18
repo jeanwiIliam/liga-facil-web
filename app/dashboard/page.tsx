@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getImageUrl } from "@/lib/api";
 import { Shield } from 'lucide-react';
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import CreateChampButton from "@/components/CreateChampButton";
 
@@ -17,7 +18,9 @@ interface Team {
 
 export default async function Dashboard() {
 
-  const response = await fetch("http://localhost:8080/championships", {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+  const response = await fetch(`${apiUrl}/championships`, {
     cache: "no-store",
   });
 
@@ -26,7 +29,7 @@ export default async function Dashboard() {
   const championshipsWithTeams = await Promise.all(
     championships.map(async (championship) => {
       const teamsResponse = await fetch(
-        `http://localhost:8080/championships/${championship.id}/teams`,
+        `${apiUrl}/championships/${championship.id}/teams`,
         { cache: "no-store" },
       );
 
@@ -42,6 +45,15 @@ export default async function Dashboard() {
   return (
     <div className="min-h-screen bg-slate-100  p-8">
       <header className="mb-8">
+              <div className="flex items-center mb-4">
+        <Link
+          href="/"
+          className="flex items-center text-blue-600 hover:text-blue-800 mr-4"
+        >
+          <ArrowLeft size={20} className="mr-2" />
+          Voltar à Home
+        </Link>
+      </div>
         <h1 className="text-4xl font-bold text-slate-700 mb-2">
             <Image src="/img/logo-ligafacil.png" alt="Logo Liga Fácil" width={80} height={80} className="inline-block mr-2"/>
           Dashboard - Liga Fácil

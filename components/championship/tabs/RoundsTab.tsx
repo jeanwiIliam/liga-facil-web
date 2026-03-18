@@ -36,6 +36,8 @@ export default function RoundsTab({
   };
 
   const handleGenerateMatches = async () => {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
     if (teams.length % 2 !== 0) {
       alert("O número de times deve ser par para gerar as partidas.");
       return;
@@ -44,7 +46,7 @@ export default function RoundsTab({
     setGenerating(true);
     try {
       const res = await fetch(
-        `http://localhost:8080/championships/${championshipId}/generate-matches`,
+        `${apiUrl}/championships/${championshipId}/generate-matches`,
         {
           method: "POST",
         },

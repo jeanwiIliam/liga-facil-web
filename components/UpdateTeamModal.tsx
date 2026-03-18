@@ -30,6 +30,8 @@ export default function UpdateTeamModal({
   if (!open || !team) return null;
 
   async function handleSubmit() {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+    
     if (!name.trim()) return;
 
     setLoading(true);
@@ -47,7 +49,7 @@ export default function UpdateTeamModal({
         formData.append("image", image);
       }
 
-      const res = await fetch(`http://localhost:8080/teams/${team?.id}`, {
+      const res = await fetch(`${apiUrl}/teams/${team?.id}`, {
         method: "PUT",
         body: formData,
       });

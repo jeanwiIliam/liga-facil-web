@@ -42,10 +42,12 @@ export default function ChampionshipDashboard({
         : prev,
     );
 
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
     if (!championshipId) return;
     try {
       const standingsResponse = await fetch(
-        `http://localhost:8080/championships/${championshipId}/standings`,
+        `${apiUrl}/championships/${championshipId}/standings`,
       );
       const standings = await standingsResponse.json();
       setChampionship((prev) =>
@@ -97,26 +99,27 @@ export default function ChampionshipDashboard({
     if (!championshipId) return;
 
     const fetchChampionshipData = async () => {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
       try {
         setLoading(true);
 
         const champResponse = await fetch(
-          `http://localhost:8080/championships/${championshipId}`,
+          `${apiUrl}/championships/${championshipId}`,
         );
         const champData = await champResponse.json();
 
         const teamsResponse = await fetch(
-          `http://localhost:8080/championships/${championshipId}/teams`,
+          `${apiUrl}/championships/${championshipId}/teams`,
         );
         const teams = await teamsResponse.json();
 
         const standingsResponse = await fetch(
-          `http://localhost:8080/championships/${championshipId}/standings`,
+          `${apiUrl}/championships/${championshipId}/standings`,
         );
         const standings = await standingsResponse.json();
 
         const matchesResponse = await fetch(
-          `http://localhost:8080/championships/${championshipId}/matches`,
+          `${apiUrl}/championships/${championshipId}/matches`,
         );
         const matches = await matchesResponse.json();
 
